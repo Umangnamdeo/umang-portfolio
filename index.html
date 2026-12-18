@@ -226,7 +226,7 @@ html.rmo *{animation-duration:.01s!important;transition-duration:.01s!important}
 <div class="ix"><b class="disp" id="icn">000</b><span class="sm">Creative developer<br>Loading the experience</span></div><div class="ib" id="ib"></div></div>
 <header><div class="gl nav">
   <a href="#top" aria-label="Umang Namdeo, back to top"><strong>Umang Namdeo</strong></a>
-  <nav aria-label="Primary"><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><button class="mbtn" id="mt" type="button" aria-pressed="true">Motion on</button><button class="mbtn ic" id="th" type="button" aria-label="Switch theme">☀</button><button class="mbtn ic off" id="sd" type="button" aria-pressed="false" aria-label="Sound off, click to turn on">♪</button>
+  <nav aria-label="Primary"><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><button class="mbtn ic" id="th" type="button" aria-label="Switch theme">☀</button><button class="mbtn ic off" id="sd" type="button" aria-pressed="false" aria-label="Sound off, click to turn on">♪</button>
 </div></header>
 <main id="top">
 <section class="hero" aria-label="Introduction" id="hero">
@@ -286,7 +286,7 @@ const P=[
 {n:"AeroStudio",d:"An interactive digital wind tunnel that brings aerodynamic evaluation of car designs into the browser.",t:["TypeScript","Three.js"],demo:"https://umangnamdeo.github.io/AeroStudio/",src:"https://github.com/Umangnamdeo/AeroStudio",note:"A visual approximation, not a validated CFD solver."},
 {n:"Sonic-Space",d:"A browser-native spatial audio workstation for shaping sound and acoustic environments in real time.",t:["TypeScript","Web Audio"],demo:"https://umangnamdeo.github.io/Sonic-Space/",src:"https://github.com/Umangnamdeo/Sonic-Space",note:""}];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-var mo=null;try{mo=localStorage.getItem('mo')}catch(e){}
+var mo=null;
 const R=document.documentElement,rq=matchMedia('(prefers-reduced-motion: reduce)'),rm={get matches(){return mo?mo==='off':rq.matches},addEventListener(){rq.addEventListener('change',()=>{if(!mo)location.reload()})}};R.classList.toggle('rmo',rm.matches);
 /* sound: synthesised live with Web Audio, no audio files. Stays off until the visitor turns it on. */
 const SND=(()=>{let ctx=null,out=null,on=false,lh=0,gest=false;try{on=localStorage.getItem('snd')==='on'}catch(e){}
@@ -403,8 +403,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeMd()});addEventListener(
 const rs=()=>{c.width=innerWidth*D;c.height=innerHeight*D};rs();addEventListener('resize',rs);
 function tick(t){x.clearRect(0,0,c.width,c.height);S=S.filter(s=>t-s.t<650);x.lineWidth=2*D;x.lineCap='round';S.forEach(s=>{const k=(t-s.t)/650,d=s.r*(1-Math.pow(1-k,3)),l=14*(1-k),ca=Math.cos(s.a),sa=Math.sin(s.a);x.strokeStyle=s.c;x.globalAlpha=1-k;x.beginPath();x.moveTo((s.x+ca*d)*D,(s.y+sa*d)*D);x.lineTo((s.x+ca*(d+l))*D,(s.y+sa*(d+l))*D);x.stroke()});x.globalAlpha=1;raf=S.length?requestAnimationFrame(tick):0;if(!raf)x.clearRect(0,0,c.width,c.height)}
 addEventListener('pointerdown',e=>{if(e.button)return;const t=performance.now(),col=getComputedStyle(R).getPropertyValue('--ac').trim()||'#9db7ff';for(let i=0;i<10;i++)S.push({x:e.clientX,y:e.clientY,a:i/10*6.283+Math.random()*.3,r:26+Math.random()*22,t,c:col});raf||(raf=requestAnimationFrame(tick))},{passive:true})})();
-const mt=$('#mt');mt.textContent='Motion '+(rm.matches?'off':'on');mt.setAttribute('aria-pressed',!rm.matches);
-mt.onclick=()=>{try{localStorage.setItem('mo',rm.matches?'on':'off')}catch(e){}location.reload()};
 ringBuild();mode();
 /* liquid-glass highlight follows the pointer */
 const gls=$$('.gl');
