@@ -117,9 +117,9 @@ I enjoy experimenting with new technologies, exploring creative ideas, and turni
 
 ## 📬 Connect With Me
 
-- GitHub: [Your GitHub Profile](https://github.com/)
-- Portfolio: [Live Website](#)
-- Email: Your Email Address
+- GitHub: https://github.com/Umangnamdeo
+- Portfolio: https://umang-portfolio-seven-flax.vercel.app/
+- Email: umangwebwork24@gmail.com
 
 ---
 
