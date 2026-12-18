@@ -287,7 +287,8 @@ const P=[
 {n:"Sonic-Space",d:"A browser-native spatial audio workstation for shaping sound and acoustic environments in real time.",t:["TypeScript","Web Audio"],demo:"https://umangnamdeo.github.io/Sonic-Space/",src:"https://github.com/Umangnamdeo/Sonic-Space",note:""}];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 var mo=null;
-const R=document.documentElement,rq=matchMedia('(prefers-reduced-motion: reduce)'),rm={get matches(){return mo?mo==='off':rq.matches},addEventListener(){rq.addEventListener('change',()=>{if(!mo)location.reload()})}};R.classList.toggle('rmo',rm.matches);
+const R=document.documentElement,rm={matches:false,addEventListener(){}};/* animations always on: many devices report 'reduce motion' by accident (power saver, Windows animation setting) */
+R.classList.toggle('rmo',rm.matches);
 /* sound: synthesised live with Web Audio, no audio files. Stays off until the visitor turns it on. */
 const SND=(()=>{let ctx=null,out=null,on=false,lh=0,gest=false;try{on=localStorage.getItem('snd')==='on'}catch(e){}
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{gest=true},{once:true,capture:true}));
