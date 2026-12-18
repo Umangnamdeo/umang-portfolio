@@ -212,7 +212,14 @@ html.rmo *{animation-duration:.01s!important;transition-duration:.01s!important}
 @keyframes gp{0%{opacity:0;transform:scale(.4) rotate(-6deg)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:210;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 20px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:.9rem;font-weight:600;max-width:calc(100vw - 32px);text-align:center;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* final touches */
+@media(max-width:640px){header nav{gap:0}header nav a{padding:10px 6px;font-size:.85rem}.nav{padding:4px 6px;gap:2px}.mbtn.ic{min-width:32px;min-height:32px;margin-left:2px}}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .cat li:hover{color:#d62839;-webkit-text-stroke-color:#d62839}}
+:root[data-theme="light"] .cat li:hover{color:#d62839;-webkit-text-stroke-color:#d62839}
+::selection{background:var(--ac);color:var(--bg)}
+html{scrollbar-width:thin;scrollbar-color:var(--mut) transparent}
 </style>
+<noscript><style>.cat:not(.in) li{opacity:1;translate:none}.hero h1 span i{transform:none}#intro{display:none}.fx,.info>*{opacity:1!important;translate:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -254,7 +261,7 @@ html.rmo *{animation-duration:.01s!important;transition-duration:.01s!important}
   <div class="pin">
     <div class="wbar"><h2 class="disp">Projects <span class="sm" id="cnt" aria-live="polite">1 of 4</span></h2>
       <div class="ctr"><span class="sm hint">Scroll to spin · hover the ring to loop · click a window</span><button type="button" id="pv" aria-label="Previous project">←</button><button type="button" id="nx" aria-label="Next project">→</button></div></div>
-    <div class="track" id="track"></div>
+    <div class="track" id="track"><noscript><p class="sm" style="padding:0 var(--pad)">Projects need JavaScript for the live previews. Open them directly: <a href="https://umangnamdeo.github.io/Euler-3D/">Euler-3D</a>, <a href="https://umangnamdeo.github.io/AudioSplit/">AudioSplit</a>, <a href="https://umangnamdeo.github.io/AeroStudio/">AeroStudio</a>, <a href="https://umangnamdeo.github.io/Sonic-Space/">Sonic-Space</a>.</p></noscript></div>
     <div class="prog" aria-hidden="true"><i id="pg"></i></div>
   </div>
 </section>
@@ -449,6 +456,7 @@ function goal(){if($('.egg'))return;SND.play('goal');toast('Goal! You found the 
 (()=>{const seq=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let i=0,buf='';
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;const k=e.key.length===1?e.key.toLowerCase():e.key;i=k===seq[i]?i+1:(k===seq[0]?1:0);if(i===seq.length){i=0;goal()}if(e.key.length===1){buf=(buf+k).slice(-4);if(buf==='goal'){buf='';goal()}}});
 let taps=0,tt;const cp=$('.foot span');cp&&cp.addEventListener('click',()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;goal()}})})();
+const T0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Come back, the ball’s still rolling ⚽':T0});
 /* intro */
 const done=()=>{const el=$('#intro');R.classList.add('ready');el.classList.add('go');R.style.overflow='';setTimeout(()=>el.remove(),1200)};
 if(rm.matches){$('#intro')?.remove();R.classList.add('ready')}else{R.style.overflow='hidden';$$('#intro .iname span').forEach((s,li)=>{const t=[...s.textContent];s.textContent='';t.forEach((c,i)=>{const e=document.createElement('i');e.className='il';e.textContent=c;e.style.setProperty('--i',i+li*5);s.append(e)})});const n=$('#icn'),bar=$('#ib'),T=2300,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/T),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;n.textContent=String(Math.round(e*100)).padStart(3,'0');bar.style.transform=`scaleX(${e})`;if(k<1)requestAnimationFrame(f);else setTimeout(done,350)})(t0)}
