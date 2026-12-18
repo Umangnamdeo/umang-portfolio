@@ -1,28 +1,22 @@
 # ✦ Umang Namdeo — Personal Portfolio
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=24&pause=1000&color=8B5CF6&center=true&vCenter=true&width=600&lines=Creative+Developer;Building+Digital+Experiences;Exploring+Web+Technologies;Turning+Ideas+Into+Reality" alt="Typing SVG" />
-</p>
+\<p align="center">
+&#x20; \<img src="[https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=500&size=24&pause=1000&color=8B5CF6&center=true&vCenter=true&width=650&lines=Creative+Developer;Building+Digital+Experiences;Exploring+Web+Technologies;Turning+Ideas+Into+Reality](https://readme-typing-svg.demolab.com?font=Space+Grotesk\&weight=500\&size=24\&pause=1000\&color=8B5CF6\&center=true\&vCenter=true\&width=650\&lines=Creative+Developer;Building+Digital+Experiences;Exploring+Web+Technologies;Turning+Ideas+Into+Reality)" alt="Typing SVG" />
+\</p>
 
-<p align="center">
-  A modern, interactive personal portfolio showcasing my work, creativity, skills, and journey as a developer.
-</p>
+\<p align="center">   A modern, interactive personal portfolio showcasing my work, creativity, skills, and journey as a developer. \</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Website-Portfolio-blueviolet?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Responsive-Yes-blue?style=for-the-badge" />
-</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/Status-Active-success?style=for-the-badge](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)" alt="Status: Active" />   \<img src="[https://img.shields.io/badge/Website-Portfolio-8B5CF6?style=for-the-badge](https://img.shields.io/badge/Website-Portfolio-8B5CF6?style=for-the-badge)" alt="Website: Portfolio" />   \<img src="[https://img.shields.io/badge/Responsive-Yes-blue?style=for-the-badge](https://img.shields.io/badge/Responsive-Yes-blue?style=for-the-badge)" alt="Responsive: Yes" /> \</p>
 
 ---
 
-## ✨ About the Project
+## ✦ About the Project
 
 This portfolio is designed to be more than just a personal website. It's an interactive digital experience that combines modern web design, smooth animations, and creative visual elements.
 
 The goal is to present my personality, projects, and technical interests through a clean, immersive, and visually engaging interface.
 
-## 🚀 Features
+## ✨ Features
 
 - 🎨 Modern and minimal UI design
 - 🌌 Interactive visual backgrounds
@@ -36,15 +30,15 @@ The goal is to present my personality, projects, and technical interests through
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure |
-| CSS3 | Styling and animations |
-| JavaScript | Interactivity |
-| Three.js | 3D graphics |
-| GSAP | Advanced animations |
+| Technology    | Purpose                 |
+| :------------ | :---------------------- |
+| HTML5         | Website structure       |
+| CSS3          | Styling and animations  |
+| JavaScript    | Interactivity           |
+| Three.js      | 3D graphics             |
+| GSAP          | Advanced animations     |
 | ScrollTrigger | Scroll-based animations |
-| Vercel | Deployment and hosting |
+| Vercel        | Deployment and hosting  |
 
 *The technology list should reflect the libraries actually used in the project.*
 
@@ -72,21 +66,21 @@ umang-portfolio/
 
 ## 💻 Run Locally
 
-Want to explore the project locally?
+Explore the project on your local machine.
 
-**1. Clone the repository**
+**01 — Clone the repository**
 
 ```bash
 git clone YOUR_REPOSITORY_URL
 ```
 
-**2. Navigate into the project**
+**02 — Navigate into the project**
 
 ```bash
 cd umang-portfolio
 ```
 
-**3. Run the website**
+**03 — Launch the website**
 
 Open `index.html` in your browser or use the Live Server extension in VS Code.
 
@@ -97,7 +91,7 @@ The portfolio can be deployed using Vercel.
 1. Import the GitHub repository into Vercel.
 2. Select the static website framework preset.
 3. Set the output directory to the folder containing `index.html`.
-4. Deploy.
+4. Deploy your project.
 
 ## 🎯 Project Goals
 
@@ -117,16 +111,27 @@ I enjoy experimenting with new technologies, exploring creative ideas, and turni
 
 ## 📬 Connect With Me
 
-- GitHub: https://github.com/Umangnamdeo
-- Portfolio: https://umang-portfolio-seven-flax.vercel.app/
-- Email: umangwebwork24@gmail.com
+\<p align="left">
+&#x20; \<a href="[https://github.com/Umangnamdeo](https://github.com/Umangnamdeo)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub" />
+&#x20; \</a>
+&#x20; \<a href="[https://umang-portfolio-seven-flax.vercel.app/](https://umang-portfolio-seven-flax.vercel.app/)">
+&#x20;   \<img src="[https://img.shields.io/badge/Portfolio-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white](https://img.shields.io/badge/Portfolio-8B5CF6?style=for-the-badge\&logo=vercel\&logoColor=white)" alt="Portfolio" />
+&#x20; \</a>
+&#x20; \<a href="mailto\:umangwebwork24\@gmail.com">
+&#x20;   \<img src="[https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white](https://img.shields.io/badge/Email-EA4335?style=for-the-badge\&logo=gmail\&logoColor=white)" alt="Email" />
+&#x20; \</a>
+\</p>
 
 ---
 
-<p align="center">
-  Designed & Developed with ❤️ by <b>Umang Namdeo</b>
-</p>
+\<p align="center">
+&#x20; \<sub>Designed & Developed with ❤️ by \<strong>Umang Namdeo\</strong>\</sub>
+&#x20; \<br/>
+&#x20; \<sub>Turning creative ideas into digital experiences.\</sub>
+\</p>
 
-<p align="center">
-  ⭐ If you like this project, consider giving it a star!
-</p>
+\<p align="center">
+&#x20; ⭐ If you like this project, consider giving it a star!
+\</p>
+
