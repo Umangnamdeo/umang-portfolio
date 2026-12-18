@@ -253,7 +253,7 @@ html.rmo *{animation-duration:.01s!important;transition-duration:.01s!important}
 <section class="work" id="work" aria-label="Projects">
   <div class="pin">
     <div class="wbar"><h2 class="disp">Projects <span class="sm" id="cnt" aria-live="polite">1 of 4</span></h2>
-      <div class="ctr"><span class="sm hint">Scroll to spin · click a window</span><button type="button" id="pv" aria-label="Previous project">←</button><button type="button" id="nx" aria-label="Next project">→</button></div></div>
+      <div class="ctr"><span class="sm hint">Scroll to spin · hover the ring to loop · click a window</span><button type="button" id="pv" aria-label="Previous project">←</button><button type="button" id="nx" aria-label="Next project">→</button></div></div>
     <div class="track" id="track"></div>
     <div class="prog" aria-hidden="true"><i id="pg"></i></div>
   </div>
@@ -379,14 +379,15 @@ ps.forEach(p=>{const i=$('.info',p).cloneNode(true);inf.append(i);infoEls.push(i
 track.replaceChildren(ringEl,inf,pl);
 cards.forEach(c=>{c.onclick=e=>{if(e.target.closest('a'))return;openMd(+c.dataset.k)};c.onkeydown=e=>{if(e.target!==c)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openMd(+c.dataset.k)}}})}
 function ringSize(){const H=ringEl.clientHeight,N=cards.length,W=innerWidth<820?innerWidth*.58:Math.min(innerWidth*.27,H*1.25,440),h=Math.min(H,W*.82);RR=W/2/Math.tan(Math.PI/N)*1.12+12;cards.forEach((c,i)=>{c.style.width=W+'px';c.style.height=h+'px';c.style.top=(H-h)/2+'px';c.style.marginLeft=-W/2+'px';c.style.transform=`rotateY(${i*360/N}deg) translateZ(${RR}px)`});fit()}
-var ringT=0,ringQ=0,ringRun=0;
+var ringT=0,ringQ=0,ringRun=0,offT=0,offQ=0,ringFi=-1; /* off* = extra rotation (in projects) added while the pointer is over the ring */
 function ringKick(){if(!ringRun){ringRun=1;requestAnimationFrame(ringTick)}}
-function ringTick(){ringQ+=(ringT-ringQ)*.14;if(Math.abs(ringT-ringQ)<.0004)ringQ=ringT;ringUpd(ringQ);ringRun=ringT!==ringQ?1:0;if(ringRun)requestAnimationFrame(ringTick)}
-function ringUpd(q){if(!ringEl||R.classList.contains('stack'))return;const S=cards.length,N=infoEls.length,st=360/S,a=q*(N-1)*st;
+function ringTick(){ringQ+=(ringT-ringQ)*.14;offQ+=(offT-offQ)*.12;if(Math.abs(ringT-ringQ)<.0004)ringQ=ringT;if(Math.abs(offT-offQ)<.0004)offQ=offT;ringUpd(ringQ);ringRun=(ringT!==ringQ||offT!==offQ)?1:0;if(ringRun)requestAnimationFrame(ringTick)}
+function ringUpd(q){if(!ringEl||R.classList.contains('stack'))return;const S=cards.length,N=infoEls.length,st=360/S,a=(q*(N-1)+offQ)*st;
 ringEl.style.transform=`translateZ(${-RR}px) rotateX(-9deg) rotateY(${(-a).toFixed(2)}deg)`;
 cards.forEach((c,i)=>{const f=Math.cos((i*st-a)*Math.PI/180),o=(f+1)/2,fr=$('iframe',c);c.style.opacity=(.2+.8*o*o*(3-2*o)).toFixed(3);c.style.pointerEvents=f>-.3?'auto':'none';
 if(fr){if(f>.92&&!window._mo&&fr.dataset.on!=='1'){fr.src=fr.dataset.u;fr.dataset.on='1'}else if((f<.75||window._mo)&&fr.dataset.on==='1'){fr.src='about:blank';fr.dataset.on='0'}}});
-infoEls.forEach((e,k)=>{const p=clamp(1-Math.abs(k*st-a)/st*1.6),ps=p.toFixed(2);if(e._p!==ps){e._p=ps;e.style.setProperty('--p',ps);e.style.pointerEvents=p>.5?'auto':'none'}})}
+const fi=((Math.round(q*(N-1)+offQ)%N)+N)%N;if(fi!==ringFi){const first=ringFi<0;ringFi=fi;U.cnt.textContent=`${fi+1} of ${N}`;!first&&offT!==0&&SND.play('whoosh')}
+const P2=N*st;infoEls.forEach((e,k)=>{const d=(((a-k*st)%P2)+P2*1.5)%P2-P2/2,p=clamp(1-Math.abs(d)/st*1.6),ps=p.toFixed(2);if(e._p!==ps){e._p=ps;e.style.setProperty('--p',ps);e.style.pointerEvents=p>.5?'auto':'none'}})}
 /* project pop-up */
 const md=$('#md');let mprev;
 function fitM(){const s=$('.mshot',md),f=$('iframe',s);f&&(f.style.transform=`scale(${s.clientWidth/1280})`)}
@@ -405,6 +406,12 @@ const rs=()=>{c.width=innerWidth*D;c.height=innerHeight*D};rs();addEventListener
 function tick(t){x.clearRect(0,0,c.width,c.height);S=S.filter(s=>t-s.t<650);x.lineWidth=2*D;x.lineCap='round';S.forEach(s=>{const k=(t-s.t)/650,d=s.r*(1-Math.pow(1-k,3)),l=14*(1-k),ca=Math.cos(s.a),sa=Math.sin(s.a);x.strokeStyle=s.c;x.globalAlpha=1-k;x.beginPath();x.moveTo((s.x+ca*d)*D,(s.y+sa*d)*D);x.lineTo((s.x+ca*(d+l))*D,(s.y+sa*(d+l))*D);x.stroke()});x.globalAlpha=1;raf=S.length?requestAnimationFrame(tick):0;if(!raf)x.clearRect(0,0,c.width,c.height)}
 addEventListener('pointerdown',e=>{if(e.button)return;const t=performance.now(),col=getComputedStyle(R).getPropertyValue('--ac').trim()||'#9db7ff';for(let i=0;i<10;i++)S.push({x:e.clientX,y:e.clientY,a:i/10*6.283+Math.random()*.3,r:26+Math.random()*22,t,c:col});raf||(raf=requestAnimationFrame(tick))},{passive:true})})();
 ringBuild();mode();
+/* hover the ring: the wheel spins it endlessly (wraps through all projects); leave and it returns to scroll control */
+(()=>{if(!ringEl)return;let wt;
+ringEl.addEventListener('wheel',e=>{if(e.ctrlKey||R.classList.contains('stack')||window._mo)return;const r=work.getBoundingClientRect();if(r.top>1||r.bottom<innerHeight-1)return;
+e.preventDefault();const u=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*u;offT+=d/(innerHeight*.7);ringKick();
+clearTimeout(wt);wt=setTimeout(()=>{const b=ringT*(infoEls.length-1);offT=Math.round(b+offT)-b;ringKick()},160)},{passive:false});
+ringEl.addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;clearTimeout(wt);const n=infoEls.length,k=Math.round(offQ/n)*n;offQ-=k;offT=0;ringKick()})})();
 /* liquid-glass highlight follows the pointer */
 const gls=$$('.gl');
 /* reveals */
