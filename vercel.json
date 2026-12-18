@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://REPLACE-WITH-NEW-HOST.example/:path*",
+      "statusCode": 308
+    }
+  ]
+}

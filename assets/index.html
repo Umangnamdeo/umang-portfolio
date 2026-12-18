@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Umang Namdeo — Creative developer</title>
+<meta name="claude:search" content="Personal portfolio of Umang Namdeo, a school student and creative developer. Scroll through a horizontal showcase of four browser projects (3D fluid simulation, wind-tunnel visualiser, audio stem splitter, spatial audio workstation) with live previews. Dark Swiss-style editorial layout. Similar to an Awwwards-style developer portfolio.">
+<meta name="description" content="Umang Namdeo — student, footballer and creative developer building interactive browser experiences.">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://umang-portfolio-seven-flax.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:title" content="Umang Namdeo — Creative developer"><meta property="og:description" content="Student, footballer and creative developer building fluid simulations, real-time 3D and audio tools for the browser."><meta property="og:url" content="https://umang-portfolio-seven-flax.vercel.app/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Umang Namdeo — Creative developer">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Umang Namdeo","url":"https://umang-portfolio-seven-flax.vercel.app/","jobTitle":"Creative developer","sameAs":["https://github.com/Umangnamdeo","https://www.linkedin.com/in/umang-namdeo-31a2b3428/","https://www.instagram.com/umang_namdeo"]}</script>
+<script src="/assets/theme.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Cpath d='M8 7v11a8 8 0 0 0 16 0V7' fill='none' stroke='%239db7ff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+<link rel="stylesheet" href="/assets/app.css">
+<noscript><style>.cat:not(.in) li{opacity:1;translate:none}.hero h1 span i{transform:none}#intro{display:none}.fx,.info>*{opacity:1!important;translate:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<canvas id="hw" aria-hidden="true"></canvas>
+<div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="sp" aria-hidden="true"><i id="spi"></i></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true"><div class="ip t"></div><div class="ip b"></div><div class="ig"></div>
+<svg class="irg" viewBox="0 0 200 200"><circle class="c1" cx="100" cy="100" r="92"/><circle class="c2" cx="100" cy="100" r="98"/></svg>
+<b class="disp iname"><span class="l1">Umang</span><span class="l2">Namdeo</span></b>
+<div class="ix"><b class="disp" id="icn">000</b><span class="sm">Creative developer<br>Loading the experience</span></div><div class="ib" id="ib"></div></div>
+<header><div class="gl nav">
+  <a href="#top" aria-label="Umang Namdeo, back to top"><strong>Umang Namdeo</strong></a>
+  <nav aria-label="Primary"><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><button class="mbtn ic" id="th" type="button" aria-label="Switch theme">☀</button><button class="mbtn ic off" id="sd" type="button" aria-pressed="false" aria-label="Sound off, click to turn on">♪</button>
+</div></header>
+<main id="top">
+<section class="hero" aria-label="Introduction" id="hero">
+  <div class="glow" id="glow"></div>
+  <h1 class="disp fx" data-tilt aria-label="Umang Namdeo"><span><i>Umang</i></span><span><i>Namdeo</i></span></h1>
+  <div class="hero-foot fx"><div class="gl pill">
+    <a class="btn fill" href="#work" data-mag>View projects ↓</a>
+    <p>Student and footballer. I build fluid simulations, real-time 3D and audio tools that run in the browser.</p></div>
+  </div>
+</section>
+
+<section class="about" id="about" aria-labelledby="ab">
+  <h2 class="disp fx" id="ab" data-s="-.05">About</h2>
+  <p class="lede fx" data-s=".04">I like making things you can poke at: a field of lines that bends around your cursor, a wind tunnel you can drag a car through, a mixer that splits a song into stems without uploading it anywhere.</p>
+  <dl class="facts fx" data-s=".08">
+    <div><dt>School</dt><dd>Delhi World Public School. Class 10 at St. Joseph’s Higher Secondary School (CISCE), 84%</dd></div>
+    <div><dt>Plays</dt><dd>Football. Runner-up, CISCE Zonal Games &amp; Sports 2025 (U-17, Jabalpur)</dd></div>
+    <div><dt>Focus</dt><dd>Graphics, simulation and audio on the web</dd></div>
+    <div><dt>Original work</dt><dd>4 projects on GitHub, all in TypeScript</dd></div>
+    <div><dt>Open source</dt><dd>Freelance work on <a href="https://github.com/Umangnamdeo/LastWave-Desktop" target="_blank" rel="noopener noreferrer">LastWave-Desktop</a> (Dart). Also a fork of <a href="https://github.com/Umangnamdeo/PixelMusicApp" target="_blank" rel="noopener noreferrer">PixelMusicApp</a> (Kotlin), someone else’s project.</dd></div>
+  </dl>
+</section>
+
+<section class="work" id="work" aria-label="Projects">
+  <div class="pin">
+    <div class="wbar"><h2 class="disp">Projects <span class="sm" id="cnt" aria-live="polite">1 of 4</span></h2>
+      <div class="ctr"><span class="sm hint">Scroll to spin · hover the ring to loop · click a window</span><button type="button" id="pv" aria-label="Previous project">←</button><button type="button" id="nx" aria-label="Next project">→</button></div></div>
+    <div class="track" id="track"><noscript><p class="sm" style="padding:0 var(--pad)">Projects need JavaScript for the live previews. Open them directly: <a href="https://umangnamdeo.github.io/Euler-3D/">Euler-3D</a>, <a href="https://umangnamdeo.github.io/AudioSplit/">AudioSplit</a>, <a href="https://umangnamdeo.github.io/AeroStudio/">AeroStudio</a>, <a href="https://umangnamdeo.github.io/Sonic-Space/">Sonic-Space</a>.</p></noscript></div>
+    <div class="prog" aria-hidden="true"><i id="pg"></i></div>
+  </div>
+</section>
+
+<section class="skills" id="skills" aria-labelledby="sk">
+  <h2 class="disp fx" id="sk">Skills</h2>
+  <div class="cat"><h3>Frontend</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Next.js</li></ul></div>
+  <div class="cat"><h3>Languages</h3><ul><li>TypeScript</li><li>Dart</li><li>Kotlin</li></ul></div>
+  <div class="cat"><h3>Graphics and audio</h3><ul><li>WebGL</li><li>GLSL</li><li>Three.js</li><li>Web Audio</li></ul></div>
+  <div class="cat"><h3>Backend</h3><ul><li>API Development</li><li>Database Design</li><li>CRUD Operations</li><li>JWT Authentication</li><li>OAuth 2.0</li><li>Middleware</li><li>MVC Architecture</li><li>Microservices</li></ul></div>
+  <div class="cat"><h3>Tools</h3><ul><li>Git</li><li>GitHub</li><li>Mastering other tools</li></ul></div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="ct">
+  <div><h2 class="disp" id="ct">Let’s build something that moves</h2>
+  <a class="mail" href="mailto:umangwebwork24@gmail.com">umangwebwork24@gmail.com</a>
+  <div class="soc"><a class="btn fill" href="mailto:umangwebwork24@gmail.com" data-mag>Email</a><a class="btn" href="Umang-Namdeo-CV.pdf" download data-mag>Download CV</a><a class="btn" href="https://github.com/Umangnamdeo" target="_blank" rel="noopener noreferrer" data-mag>GitHub</a><a class="btn" href="https://www.linkedin.com/in/umang-namdeo-31a2b3428/" target="_blank" rel="noopener noreferrer" data-mag>LinkedIn</a><a class="btn" href="https://www.instagram.com/umang_namdeo" target="_blank" rel="noopener noreferrer" data-mag>Instagram</a></div></div>
+  <div class="foot sm"><span>© 2026 Umang Namdeo</span><a href="#top">Back to top</a></div>
+</section>
+</main>
+<div class="md" id="md" hidden><div class="mbg"></div><section class="mbox gl" role="dialog" aria-modal="true" aria-labelledby="mdT">
+<button class="mx" type="button" aria-label="Close project details">×</button>
+<div class="mwin"><div class="chrome"><b aria-hidden="true"><i></i><i></i><i></i></b><span id="mdUrl"></span></div><div class="mshot"></div></div>
+<div class="mi"><h3 class="disp" id="mdT"></h3><p id="mdD"></p><ul class="tech" id="mdTech"></ul><dl class="facts" id="mdDl"></dl><p class="note" id="mdN"></p><div class="btns" id="mdB"></div></div></section></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>
