@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Umang Namdeo — Creative developer</title>
-<meta name="claude:search" content="Personal portfolio of Umang Namdeo, a school student and creative developer. Scroll through a horizontal showcase of four browser projects (3D fluid simulation, wind-tunnel visualiser, audio stem splitter, spatial audio workstation) with live previews. Dark Swiss-style editorial layout. Similar to an Awwwards-style developer portfolio.">
+<meta name="claude:search" content="Personal portfolio of Umang Namdeo, a school student and creative developer. Scroll through a 3D carousel of nine projects: browser tools (3D fluid simulation, wind-tunnel visualiser, audio stem splitter, spatial audio workstation) with live previews, plus Android apps and open-source work. Dark Swiss-style editorial layout. Similar to an Awwwards-style developer portfolio.">
 <meta name="description" content="Umang Namdeo — student, footballer and creative developer building interactive browser experiences.">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark light">
+<meta name="author" content="Umang Namdeo"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://umang-portfolio-seven-flax.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:title" content="Umang Namdeo — Creative developer"><meta property="og:description" content="Student, footballer and creative developer building fluid simulations, real-time 3D and audio tools for the browser."><meta property="og:url" content="https://umang-portfolio-seven-flax.vercel.app/">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Umang Namdeo — Creative developer">
+<meta property="og:image" content="https://umang-portfolio-seven-flax.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Umang Namdeo, student, footballer and creative developer"><meta property="og:site_name" content="Umang Namdeo">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://umang-portfolio-seven-flax.vercel.app/og.png"><meta name="twitter:title" content="Umang Namdeo — Creative developer">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Umang Namdeo","url":"https://umang-portfolio-seven-flax.vercel.app/","jobTitle":"Creative developer","sameAs":["https://github.com/Umangnamdeo","https://www.linkedin.com/in/umang-namdeo-31a2b3428/","https://www.instagram.com/umang_namdeo"]}</script>
 <script>try{var t=localStorage.getItem("th");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Cpath d='M8 7v11a8 8 0 0 0 16 0V7' fill='none' stroke='%239db7ff' stroke-width='4'/%3E%3C/svg%3E">
@@ -213,11 +215,18 @@ html.rmo *{animation-duration:.01s!important;transition-duration:.01s!important}
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:210;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 20px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:.9rem;font-weight:600;max-width:calc(100vw - 32px);text-align:center;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* final touches */
+.mbtn.ic{position:relative}.mbtn.ic::after{content:"";position:absolute;inset:-7px}
+.mbtn.on{color:var(--ac);border-color:var(--ac)}
+.mbtn.mus.on{animation:mp 1.7s ease-in-out infinite}@keyframes mp{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 25%,transparent)}}
+.card{transition:border-color .3s}
+.card::after{content:"";position:absolute;inset:0;z-index:5;background:var(--ac);opacity:var(--dot,0);pointer-events:none;border-radius:inherit}
 @media(max-width:640px){header nav{gap:0}header nav a{padding:10px 6px;font-size:.85rem}.nav{padding:4px 6px;gap:2px}.mbtn.ic{min-width:32px;min-height:32px;margin-left:2px}}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .cat li:hover{color:#d62839;-webkit-text-stroke-color:#d62839}}
 :root[data-theme="light"] .cat li:hover{color:#d62839;-webkit-text-stroke-color:#d62839}
 ::selection{background:var(--ac);color:var(--bg)}
 html{scrollbar-width:thin;scrollbar-color:var(--mut) transparent}
+@media(max-width:400px){header nav a{padding:10px 5px;font-size:.8rem}.mbtn.ic{min-width:30px;min-height:30px;font-size:.9rem}.nav{padding:4px 5px;gap:1px}header{padding-left:10px;padding-right:10px}}
+@media(max-width:340px){header nav a{padding:10px 3px;font-size:.75rem}.mbtn.ic{min-width:28px;min-height:28px}.mbtn{margin-left:0}}
 </style>
 <noscript><style>.cat:not(.in) li{opacity:1;translate:none}.hero h1 span i{transform:none}#intro{display:none}.fx,.info>*{opacity:1!important;translate:none!important}</style></noscript>
 </head>
@@ -233,7 +242,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--mut) transparent}
 <div class="ix"><b class="disp" id="icn">000</b><span class="sm">Creative developer<br>Loading the experience</span></div><div class="ib" id="ib"></div></div>
 <header><div class="gl nav">
   <a href="#top" aria-label="Umang Namdeo, back to top"><strong>Umang Namdeo</strong></a>
-  <nav aria-label="Primary"><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><button class="mbtn ic" id="th" type="button" aria-label="Switch theme">☀</button><button class="mbtn ic off" id="sd" type="button" aria-pressed="false" aria-label="Sound off, click to turn on">♪</button>
+  <nav aria-label="Primary"><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><button class="mbtn ic" id="th" type="button" title="Theme" aria-label="Switch theme">☀</button><button class="mbtn ic off" id="sd" type="button" aria-pressed="false" title="Sound effects" aria-label="Sound effects off, click to turn on">♪</button><button class="mbtn ic off mus" id="ms" type="button" aria-pressed="false" title="Music" aria-label="Music off, click to play">♫</button>
 </div></header>
 <main id="top">
 <section class="hero" aria-label="Introduction" id="hero">
@@ -252,14 +261,14 @@ html{scrollbar-width:thin;scrollbar-color:var(--mut) transparent}
     <div><dt>School</dt><dd>Delhi World Public School. Class 10 at St. Joseph’s Higher Secondary School (CISCE), 84%</dd></div>
     <div><dt>Plays</dt><dd>Football. Runner-up, CISCE Zonal Games &amp; Sports 2025 (U-17, Jabalpur)</dd></div>
     <div><dt>Focus</dt><dd>Graphics, simulation and audio on the web</dd></div>
-    <div><dt>Original work</dt><dd>4 projects on GitHub, all in TypeScript</dd></div>
+    <div><dt>Original work</dt><dd>8 projects on GitHub in TypeScript, Kotlin and HTML</dd></div>
     <div><dt>Open source</dt><dd>Freelance work on <a href="https://github.com/Umangnamdeo/LastWave-Desktop" target="_blank" rel="noopener noreferrer">LastWave-Desktop</a> (Dart). Also a fork of <a href="https://github.com/Umangnamdeo/PixelMusicApp" target="_blank" rel="noopener noreferrer">PixelMusicApp</a> (Kotlin), someone else’s project.</dd></div>
   </dl>
 </section>
 
 <section class="work" id="work" aria-label="Projects">
   <div class="pin">
-    <div class="wbar"><h2 class="disp">Projects <span class="sm" id="cnt" aria-live="polite">1 of 4</span></h2>
+    <div class="wbar"><h2 class="disp">Projects <span class="sm" id="cnt">1 of 9</span></h2>
       <div class="ctr"><span class="sm hint">Scroll to spin · hover the ring to loop · click a window</span><button type="button" id="pv" aria-label="Previous project">←</button><button type="button" id="nx" aria-label="Next project">→</button></div></div>
     <div class="track" id="track"><noscript><p class="sm" style="padding:0 var(--pad)">Projects need JavaScript for the live previews. Open them directly: <a href="https://umangnamdeo.github.io/Euler-3D/">Euler-3D</a>, <a href="https://umangnamdeo.github.io/AudioSplit/">AudioSplit</a>, <a href="https://umangnamdeo.github.io/AeroStudio/">AeroStudio</a>, <a href="https://umangnamdeo.github.io/Sonic-Space/">Sonic-Space</a>.</p></noscript></div>
     <div class="prog" aria-hidden="true"><i id="pg"></i></div>
@@ -291,15 +300,50 @@ const P=[
 {n:"Euler-3D",d:"Interactive real-time 3D physics and fluid simulation built with WebGL.",t:["TypeScript","WebGL"],demo:"https://umangnamdeo.github.io/Euler-3D/",src:"https://github.com/Umangnamdeo/Euler-3D"},
 {n:"AudioSplit",d:"A privacy-focused web app for audio extraction and multi-track stem separation, including MP4 to MP3, in the browser.",t:["TypeScript","Web Audio"],demo:"https://umangnamdeo.github.io/AudioSplit/",src:"https://github.com/Umangnamdeo/AudioSplit"},
 {n:"AeroStudio",d:"An interactive digital wind tunnel that brings aerodynamic evaluation of car designs into the browser.",t:["TypeScript","Three.js"],demo:"https://umangnamdeo.github.io/AeroStudio/",src:"https://github.com/Umangnamdeo/AeroStudio",note:"A visual approximation, not a validated CFD solver."},
-{n:"Sonic-Space",d:"A browser-native spatial audio workstation for shaping sound and acoustic environments in real time.",t:["TypeScript","Web Audio"],demo:"https://umangnamdeo.github.io/Sonic-Space/",src:"https://github.com/Umangnamdeo/Sonic-Space",note:""}];
+{n:"Sonic-Space",d:"A browser-native spatial audio workstation for shaping sound and acoustic environments in real time.",t:["TypeScript","Web Audio"],demo:"https://umangnamdeo.github.io/Sonic-Space/",src:"https://github.com/Umangnamdeo/Sonic-Space"},
+{n:"AUREX",d:"A premium, fully customizable Android volume panel with an edge volume island, audio mixer, themes, gestures, haptics and an animated Jetpack Compose UI.",t:["Kotlin","Jetpack Compose"],demo:"",src:"https://github.com/Umangnamdeo/AUREX",type:"Android app",status:"Source on GitHub, no web demo",fb:"Android app<br>Source on GitHub"},
+{n:"BluePoP",d:"Customizable Bluetooth popups for Android, with smooth animations, elegant designs and real-time device information.",t:["Kotlin","Android"],demo:"",src:"https://github.com/Umangnamdeo/BluePoP",type:"Android app",status:"Source on GitHub, no web demo",fb:"Android app<br>Source on GitHub"},
+{n:"PixelMusic Web",d:"PixelMusic: fast, beautiful, open-source offline audio for modern Android, with Material You theming, fluid gestures and a Hi-Res audio engine.",t:["HTML"],demo:"",src:"https://github.com/Umangnamdeo/PIxelMuiscApp-WEB",type:"Project (MIT license)"},
+{n:"LastWave-Desktop",d:"Open-source freelance work: a fork of LastWave-Desktop with algorithm improvements and optimizations.",t:["Dart","Desktop"],demo:"",src:"https://github.com/Umangnamdeo/LastWave-Desktop",type:"Fork of Clash-Projects/LastWave-Desktop",status:"Source on GitHub, no web demo",fb:"Desktop app<br>Source on GitHub"},
+{n:"Portfolio",d:"This website: a personal developer portfolio showcasing projects, open-source work and technical skills.",t:["HTML","CSS","JavaScript"],demo:"",src:"https://github.com/Umangnamdeo/umang-portfolio",type:"This website",status:"You are looking at it",fb:"You are here"}];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 var mo=null;
 const R=document.documentElement,rm={matches:false,addEventListener(){}};/* animations always on: many devices report 'reduce motion' by accident (power saver, Windows animation setting) */
 R.classList.toggle('rmo',rm.matches);
+/* Music: a lo-fi piece composed in code (A minor, 84 BPM, 8-bar chord loop) and synthesised live. No audio files. */
+function createMusic(ctx,dest){
+const BPM=84,beat=60/BPM,s16=beat/4,mtof=m=>440*Math.pow(2,(m-69)/12);
+let seed=(Date.now()>>>0);const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const bus=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7200;bus.connect(lp);lp.connect(dest);
+const dl=ctx.createDelay(1.5),fb=ctx.createGain(),dlp=ctx.createBiquadFilter(),wet=ctx.createGain(),send=ctx.createGain();dl.delayTime.value=beat*.75;fb.gain.value=.34;dlp.type='lowpass';dlp.frequency.value=2200;wet.gain.value=.3;
+dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(wet);wet.connect(bus);send.connect(dl);
+const CH=[{b:45,c:[60,64,67,71]},{b:41,c:[57,60,64,67]},{b:48,c:[55,59,64,67]},{b:43,c:[59,62,64,69]},{b:45,c:[60,64,67,71]},{b:41,c:[57,60,64,67]},{b:38,c:[60,64,65,69]},{b:40,c:[56,59,62,64]}];
+const nb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+const noise=(t,d,type,f,q,v)=>{const s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=nb;fl.type=type;fl.frequency.value=f;fl.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(bus);s.start(t,rnd()*1.5,d+.05)};
+const note=(type,f,t,dur,v,o={})=>{const{a=.01,r=.1,lpf=0,det=0,pan=0}=o,x=ctx.createOscillator(),g=ctx.createGain();x.type=type;x.frequency.value=f;if(det)x.detune.value=det;let n=x;if(lpf){const fl=ctx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lpf;x.connect(fl);n=fl}
+const hold=Math.max(a,dur-r);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+hold);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(g);let out=g;if(pan){const pn=ctx.createStereoPanner();pn.pan.value=pan;g.connect(pn);out=pn}out.connect(bus);x.start(t);x.stop(t+dur+.05)};
+const pluck=(f,t,v)=>{const o=ctx.createOscillator(),o2=ctx.createOscillator(),fl=ctx.createBiquadFilter(),g=ctx.createGain(),sg=ctx.createGain(),pn=ctx.createStereoPanner();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;o2.detune.value=4;fl.type='lowpass';fl.frequency.setValueAtTime(3800,t);fl.frequency.exponentialRampToValueAtTime(700,t+.5);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);pn.pan.value=(rnd()-.5)*1.1;o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(pn);pn.connect(bus);sg.gain.value=.55;g.connect(sg);sg.connect(send);o.start(t);o2.start(t);o.stop(t+1.2);o2.stop(t+1.2)};
+const kick=(t,v)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(135,t);o.frequency.exponentialRampToValueAtTime(44,t+.15);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5*v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.34);o.connect(g);g.connect(bus);o.start(t);o.stop(t+.4)};
+const snare=(t,v)=>{noise(t,.16,'bandpass',1700,.7,.2*v);noise(t,.05,'highpass',5000,.5,.06*v);const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(185,t);o.frequency.exponentialRampToValueAtTime(140,t+.08);g.gain.setValueAtTime(.12*v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.1);o.connect(g);g.connect(bus);o.start(t);o.stop(t+.12)};
+const hat=(t,v)=>noise(t,.03+.03*rnd(),'highpass',7800,.6,.045*v);
+let mel=2;
+function step(i,t0){const s=i%16,bi=Math.floor(i/16),ch=CH[bi%8],t=t0+((s%4===2)?s16*.3:(s%2===1?s16*.15:0)),bar=16*s16;
+if(s===0)ch.c.forEach(m=>{note('sawtooth',mtof(m),t0,bar+.6,.017,{a:.7,r:1.2,lpf:1000,det:-8,pan:-.8});note('sawtooth',mtof(m),t0,bar+.6,.017,{a:.7,r:1.2,lpf:1000,det:8,pan:.8})});
+if(s===0||s===10||(s===6&&rnd()<.35)||(s===14&&rnd()<.2))kick(t,s===0?1:.8);
+if(s===4||s===12)snare(t,1);
+if(s%2===0)hat(t,s%4===2?1:.6);else if(rnd()<.22)hat(t,.3);
+if(s===0)note('sine',mtof(ch.b),t0,s16*6,.2,{a:.012,r:.25,lpf:280});
+if(s===10&&rnd()<.75)note('sine',mtof(rnd()<.3?ch.b+7:ch.b),t,s16*3,.17,{a:.01,r:.15,lpf:280});
+if(s===14&&rnd()<.25)note('sine',mtof(ch.b+12),t,s16*1.6,.1,{a:.01,r:.1,lpf:320});
+if((s===0&&rnd()<.75)||(s===6&&rnd()<.6)||(s===11&&rnd()<.5)){const sub=ch.c.slice(rnd()<.5?0:1);sub.forEach((m,k)=>pluck(mtof(m),t+k*.014,.028+.01*rnd()))}
+const pm=[.4,0,.22,0,.32,0,.26,0,.3,0,.3,0,.24,0,.2,0][s];
+if(pm&&rnd()<pm*(bi%4===3?.45:1)){const pool=[...ch.c.map(n=>n+12),ch.c[0]+24,ch.c[1]+24];mel=Math.max(0,Math.min(pool.length-1,mel+Math.floor(rnd()*5)-2));pluck(mtof(pool[mel]),t,.05+.03*rnd())}
+if(rnd()<.1)noise(t+rnd()*s16,.012,'highpass',3500,.5,.018)}
+return{step,s16}}
 /* sound: synthesised live with Web Audio, no audio files. Stays off until the visitor turns it on. */
 const SND=(()=>{let ctx=null,out=null,on=false,lh=0,gest=false;try{on=localStorage.getItem('snd')==='on'}catch(e){}
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{gest=true},{once:true,capture:true}));
-const init=()=>{if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();const c=ctx.createDynamicsCompressor();out=ctx.createGain();out.gain.value=.6;out.connect(c);c.connect(ctx.destination);return true};
+const init=()=>{if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();const c=ctx.createDynamicsCompressor();out=ctx.createGain();out.gain.value=1;out.connect(c);c.connect(ctx.destination);return true};
 const tone=(f,t,d,o={})=>{const{type='sine',v=.1,to=0,a=.006}=o,x=ctx.createOscillator(),g=ctx.createGain();x.type=type;x.frequency.setValueAtTime(f,t);to&&x.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);x.connect(g);g.connect(out);x.start(t);x.stop(t+d+.05)};
 const hiss=(t,d,o={})=>{const{v=.08,f=1200,to=0,q=1.2,swell=0}=o,n=Math.max(1,ctx.sampleRate*d|0),b=ctx.createBuffer(1,n,ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;fl.type='bandpass';fl.Q.value=q;fl.frequency.setValueAtTime(f,t);to&&fl.frequency.exponentialRampToValueAtTime(to,t+d);if(swell){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+swell)}else g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(out);s.start(t)};
 const S={
@@ -311,13 +355,17 @@ open:t=>{tone(330,t,.18,{v:.05,type:'triangle'});tone(495,t+.06,.22,{v:.05,type:
 day:t=>[523.25,659.25,783.99].forEach((f,i)=>tone(f,t+i*.07,.35,{v:.05})),
 night:t=>[783.99,659.25,523.25,392].forEach((f,i)=>tone(f,t+i*.08,.4,{v:.05})),
 goal:t=>{hiss(t,2.2,{v:.12,f:900,q:.6,swell:.5});const w=ctx.createOscillator(),l=ctx.createOscillator(),lg=ctx.createGain(),g=ctx.createGain();w.frequency.value=2900;l.frequency.value=32;lg.gain.value=70;l.connect(lg);lg.connect(w.frequency);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.02);g.gain.setValueAtTime(.05,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+.6);w.connect(g);g.connect(out);w.start(t);l.start(t);w.stop(t+.65);l.stop(t+.65);[392,523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,t+.7+i*.09,.5,{v:.05,type:'triangle'}))}};
-return{get on(){return on},
+let mus=null,mg=null,mt=0,mi=0,mn=0,mon=false;
+const mStart=()=>{if(!init())return;ctx.resume();if(!mus){mg=ctx.createGain();mg.gain.value=0;mg.connect(out);mus=createMusic(ctx,mg)}const t=ctx.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(mg.gain.value,t);mg.gain.linearRampToValueAtTime(.5,t+2);mn=t+.08;clearInterval(mt);mt=setInterval(()=>{while(mn<ctx.currentTime+.35){mus.step(mi++,mn);mn+=mus.s16}},60)};
+const mStop=()=>{clearInterval(mt);mt=0;if(mg){const t=ctx.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(mg.gain.value,t);mg.gain.linearRampToValueAtTime(0,t+.6)}};
+document.addEventListener('visibilitychange',()=>{if(!mon)return;document.hidden?mStop():mStart()});
+return{get mon(){return mon},setMusic(v){mon=!!v;mon?mStart():mStop()},get on(){return on},
 play(n){if(!on||!gest||!S[n])return;if(n==='hover'){const now=performance.now();if(now-lh<70)return;lh=now}if(!init())return;if(ctx.state==='suspended')ctx.resume();S[n](ctx.currentTime)},
 set(v){on=!!v;try{localStorage.setItem('snd',on?'on':'off')}catch(e){}if(on&&init()){ctx.resume();S.click(ctx.currentTime)}}}})();
 const track=$('#track');
 track.innerHTML=P.map((p,i)=>`<article class="proj" aria-label="${p.n}">
 <div class="win"><div class="chrome"><b aria-hidden="true"><i></i><i></i><i></i></b><span>${p.demo?p.demo.replace('https://',''):'No live demo yet'}</span>${p.demo?`<a href="${p.demo}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.n} live demo">Open ↗</a>`:''}</div>
-<div class="shot">${p.demo?`<div class="fb">Live preview loading. If it stays blank, this site blocks embedding here. Use Open ↗.</div><iframe title="${p.n} live preview" src="${p.demo}" loading="lazy" tabindex="-1" referrerpolicy="no-referrer"></iframe><button class="sw" type="button">Interact</button>`:`<div class="fb">${p.n} has no hosted demo yet.<br>The source is on GitHub.</div>`}</div></div>
+<div class="shot">${p.demo?`<div class="fb">Live preview loading. If it stays blank, this site blocks embedding here. Use Open ↗.</div><iframe title="${p.n} live preview" src="${p.demo}" loading="lazy" tabindex="-1" referrerpolicy="no-referrer"></iframe><button class="sw" type="button">Interact</button>`:`<div class="fb">${p.fb||p.n+' has no hosted demo yet.<br>The source is on GitHub.'}</div>`}</div></div>
 <div class="info"><p class="n sm">Project ${i+1} of ${P.length}</p><h3 class="disp">${p.n}</h3><p class="d">${p.d}</p><ul class="tech">${p.t.map(t=>`<li>${t}</li>`).join('')}</ul>
 <div class="btns">${p.demo?`<a class="btn fill" href="${p.demo}" target="_blank" rel="noopener noreferrer" data-mag>Live demo</a>`:`<span class="btn" aria-disabled="true">No live demo yet</span>`}<a class="btn" href="${p.src}" target="_blank" rel="noopener noreferrer" data-mag>Source code</a></div>${p.note?`<p class="note">${p.note}</p>`:''}</div></article>`).join('');
 /* scale iframes to fit frame */
@@ -378,47 +426,51 @@ document.addEventListener('visibilitychange',()=>{last=performance.now();sched()
 /* circular 3D carousel: previews sit on a ring that spins with scroll */
 var ringEl=null,cards=[],infoEls=[],RR=0;
 function ringBuild(){if(rm.matches)return;ringEl=document.createElement('div');ringEl.className='ring';const inf=document.createElement('div'),pl=document.createElement('div');inf.className='infos';pl.className='plist';const ps=$$('.proj',track),N=ps.length;
-for(let s=0;s<N*2;s++){const k=s%N,w=$('.win',ps[k]).cloneNode(true),f=$('iframe',w);w.classList.add('card');w.dataset.k=k;
+const DUP=N<8?2:1;for(let s=0;s<N*DUP;s++){const k=s%N,w=$('.win',ps[k]).cloneNode(true),f=$('iframe',w);w.classList.add('card');w.dataset.k=k;
 if(s>=N){w.dataset.c=1;w.setAttribute('aria-hidden','true')}else{w.tabIndex=0;w.setAttribute('role','button');w.setAttribute('aria-label','Open details for '+P[k].n)}
 if(f){f.dataset.u=f.getAttribute('src');f.removeAttribute('src')}
 const fb=$('.fb',w);if(f&&fb)fb.textContent=P[k].n;const sw=$('.sw',w);sw&&sw.remove();ringEl.append(w);cards.push(w)}
 ps.forEach(p=>{const i=$('.info',p).cloneNode(true);inf.append(i);infoEls.push(i);$$('iframe',p).forEach(f=>f.removeAttribute('src'));pl.append(p)});
 track.replaceChildren(ringEl,inf,pl);
-cards.forEach(c=>{c.onclick=e=>{if(e.target.closest('a'))return;openMd(+c.dataset.k)};c.onkeydown=e=>{if(e.target!==c)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openMd(+c.dataset.k)}}})}
-function ringSize(){const H=ringEl.clientHeight,N=cards.length,W=innerWidth<820?innerWidth*.58:Math.min(innerWidth*.27,H*1.25,440),h=Math.min(H,W*.82);RR=W/2/Math.tan(Math.PI/N)*1.12+12;cards.forEach((c,i)=>{c.style.width=W+'px';c.style.height=h+'px';c.style.top=(H-h)/2+'px';c.style.marginLeft=-W/2+'px';c.style.transform=`rotateY(${i*360/N}deg) translateZ(${RR}px)`});fit()}
+cards.forEach(c=>{c.onfocus=()=>{const k=+c.dataset.k;if(c.matches(':focus-visible')&&k!==idx)go(k)};c.onclick=e=>{if(e.target.closest('a'))return;openMd(+c.dataset.k)};c.onkeydown=e=>{if(e.target!==c)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openMd(+c.dataset.k)}}})}
+function ringSize(){const H=ringEl.clientHeight,N=cards.length,W=innerWidth<820?innerWidth*.58:Math.min(innerWidth*.27,H*1.25,440),h=Math.min(H,W*.82);RR=W/2/Math.tan(Math.PI/N)*1.12+12;cards.forEach((c,i)=>{c.style.width=W+'px';c.style.height=h+'px';c.style.top=(H-h)/2+'px';c.style.marginLeft=-W/2+'px';c._r=Math.min(W,h)/2});fit();ringUpd(ringQ)}
 var ringT=0,ringQ=0,ringRun=0,offT=0,offQ=0,ringFi=-1; /* off* = extra rotation (in projects) added while the pointer is over the ring */
 function ringKick(){if(!ringRun){ringRun=1;requestAnimationFrame(ringTick)}}
 function ringTick(){ringQ+=(ringT-ringQ)*.14;offQ+=(offT-offQ)*.12;if(Math.abs(ringT-ringQ)<.0004)ringQ=ringT;if(Math.abs(offT-offQ)<.0004)offQ=offT;ringUpd(ringQ);ringRun=(ringT!==ringQ||offT!==offQ)?1:0;if(ringRun)requestAnimationFrame(ringTick)}
 function ringUpd(q){if(!ringEl||R.classList.contains('stack'))return;const S=cards.length,N=infoEls.length,st=360/S,a=(q*(N-1)+offQ)*st;
 ringEl.style.transform=`translateZ(${-RR}px) rotateX(-9deg) rotateY(${(-a).toFixed(2)}deg)`;
-cards.forEach((c,i)=>{const f=Math.cos((i*st-a)*Math.PI/180),o=(f+1)/2,fr=$('iframe',c);c.style.opacity=(.2+.8*o*o*(3-2*o)).toFixed(3);c.style.pointerEvents=f>-.3?'auto':'none';
-if(fr){if(f>.92&&!window._mo&&fr.dataset.on!=='1'){fr.src=fr.dataset.u;fr.dataset.on='1'}else if((f<.75||window._mo)&&fr.dataset.on==='1'){fr.src='about:blank';fr.dataset.on='0'}}});
+cards.forEach((c,i)=>{const ang=i*st,f=Math.cos((ang-a)*Math.PI/180),o=(f+1)/2,fr=$('iframe',c),sc=.03+.97*Math.pow(o,2.2);c.style.transform=`rotateY(${ang}deg) translateZ(${RR}px) scale(${sc.toFixed(3)})`;c.style.borderRadius=(10+Math.pow(1-sc,3)*(c._r||0)).toFixed(0)+'px';c.style.setProperty('--dot',Math.pow(1-sc,3).toFixed(2));c.style.opacity=(.35+.65*o*o*(3-2*o)).toFixed(3);c.style.pointerEvents=f>.3?'auto':'none';
+if(fr){if(f>.92&&!window._mo&&fr.dataset.on!=='1'){fr.src=fr.dataset.u;fr.dataset.on='1'}else if((f<.86||window._mo)&&fr.dataset.on==='1'){fr.src='about:blank';fr.dataset.on='0'}}});
 const fi=((Math.round(q*(N-1)+offQ)%N)+N)%N;if(fi!==ringFi){const first=ringFi<0;ringFi=fi;U.cnt.textContent=`${fi+1} of ${N}`;!first&&offT!==0&&SND.play('whoosh')}
 const P2=N*st;infoEls.forEach((e,k)=>{const d=(((a-k*st)%P2)+P2*1.5)%P2-P2/2,p=clamp(1-Math.abs(d)/st*1.6),ps=p.toFixed(2);if(e._p!==ps){e._p=ps;e.style.setProperty('--p',ps);e.style.pointerEvents=p>.5?'auto':'none'}})}
 /* project pop-up */
 const md=$('#md');let mprev;
 function fitM(){const s=$('.mshot',md),f=$('iframe',s);f&&(f.style.transform=`scale(${s.clientWidth/1280})`)}
 function openMd(k){const p=P[k];mprev=document.activeElement;$('#mdT').textContent=p.n;$('#mdD').textContent=p.d;$('#mdN').textContent=p.note||'';$('#mdTech').innerHTML=p.t.map(t=>`<li>${t}</li>`).join('');
-$('#mdDl').innerHTML=`<div><dt>Status</dt><dd>${p.demo?'Live demo available':'In development, no live demo yet'}</dd></div><div><dt>Type</dt><dd>Original project</dd></div><div><dt>Language</dt><dd>${p.t[0]}</dd></div><div><dt>Source</dt><dd><a href="${p.src}" target="_blank" rel="noopener noreferrer">${p.src.replace('https://','')}</a></dd></div>`;
+$('#mdDl').innerHTML=`<div><dt>Status</dt><dd>${p.status||(p.demo?'Live demo available':'No live demo yet, source on GitHub')}</dd></div><div><dt>Type</dt><dd>${p.type||'Original project'}</dd></div><div><dt>Language</dt><dd>${p.t[0]}</dd></div><div><dt>Source</dt><dd><a href="${p.src}" target="_blank" rel="noopener noreferrer">${p.src.replace('https://','')}</a></dd></div>`;
 $('#mdUrl').textContent=p.demo?p.demo.replace('https://',''):'No live demo yet';
-$('.mshot',md).innerHTML=p.demo?`<iframe title="${p.n} live preview" src="${p.demo}" referrerpolicy="no-referrer"></iframe>`:`<div class="fb">${p.n} has no hosted demo yet.<br>The source is on GitHub.</div>`;
+$('.mshot',md).innerHTML=p.demo?`<iframe title="${p.n} live preview" src="${p.demo}" referrerpolicy="no-referrer"></iframe>`:`<div class="fb">${p.fb||p.n+' has no hosted demo yet.<br>The source is on GitHub.'}</div>`;
 $('#mdB').innerHTML=(p.demo?`<a class="btn fill" href="${p.demo}" target="_blank" rel="noopener noreferrer">Live demo</a>`:'<span class="btn" aria-disabled="true">No live demo yet</span>')+`<a class="btn" href="${p.src}" target="_blank" rel="noopener noreferrer">Source code</a>`;
 window._mo=1;SND.play('open');ringEl&&ringUpd(ringQ);md.hidden=false;R.style.overflow='hidden';requestAnimationFrame(()=>{md.classList.add('on');fitM()});$('.mx',md).focus()}
 function closeMd(){if(md.hidden)return;md.classList.remove('on');window._mo=0;ringEl&&ringUpd(ringQ);setTimeout(()=>{md.hidden=true;$('.mshot',md).innerHTML='';R.style.overflow='';mprev&&mprev.focus&&mprev.focus()},rm.matches?0:350)}
 md.addEventListener('click',e=>{if(e.target.classList.contains('mbg')||e.target.closest('.mx'))closeMd()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeMd()});addEventListener('resize',fitM);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMd();if(e.key==='Tab'&&!md.hidden){const f=$$('button,a[href],[tabindex]:not([tabindex="-1"])',md).filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1],ae=document.activeElement;if(!md.contains(ae)||(e.shiftKey&&ae===a)){e.preventDefault();z.focus()}else if(!e.shiftKey&&ae===z){e.preventDefault();a.focus()}}});addEventListener('resize',fitM);
 /* click spark */
 (()=>{if(rm.matches)return;const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150';document.body.append(c);const x=c.getContext('2d'),D=Math.min(devicePixelRatio||1,2);let S=[],raf=0;
 const rs=()=>{c.width=innerWidth*D;c.height=innerHeight*D};rs();addEventListener('resize',rs);
 function tick(t){x.clearRect(0,0,c.width,c.height);S=S.filter(s=>t-s.t<650);x.lineWidth=2*D;x.lineCap='round';S.forEach(s=>{const k=(t-s.t)/650,d=s.r*(1-Math.pow(1-k,3)),l=14*(1-k),ca=Math.cos(s.a),sa=Math.sin(s.a);x.strokeStyle=s.c;x.globalAlpha=1-k;x.beginPath();x.moveTo((s.x+ca*d)*D,(s.y+sa*d)*D);x.lineTo((s.x+ca*(d+l))*D,(s.y+sa*(d+l))*D);x.stroke()});x.globalAlpha=1;raf=S.length?requestAnimationFrame(tick):0;if(!raf)x.clearRect(0,0,c.width,c.height)}
 addEventListener('pointerdown',e=>{if(e.button)return;const t=performance.now(),col=getComputedStyle(R).getPropertyValue('--ac').trim()||'#9db7ff';for(let i=0;i<10;i++)S.push({x:e.clientX,y:e.clientY,a:i/10*6.283+Math.random()*.3,r:26+Math.random()*22,t,c:col});raf||(raf=requestAnimationFrame(tick))},{passive:true})})();
 ringBuild();mode();
-/* hover the ring: the wheel spins it endlessly (wraps through all projects); leave and it returns to scroll control */
+/* hover the ring: the wheel spins it endlessly (wraps through all projects).
+   When the spin settles or the pointer leaves, the page scroll position is moved to match the front project,
+   so the ring never jumps back to an earlier project. */
+function ringCommit(){const n=infoEls.length,max=work.offsetHeight-innerHeight,tgt=ringT*(n-1)+offT,fi=((Math.round(tgt)%n)+n)%n,q=fi/(n-1),vis=ringQ*(n-1)+offQ;let off=vis-fi;off-=Math.round(off/n)*n;
+scrollTo({top:work.offsetTop+max*q+1,behavior:'instant'});ringT=ringQ=q;offQ=off;offT=0;ringKick()}
 (()=>{if(!ringEl)return;let wt;
 ringEl.addEventListener('wheel',e=>{if(e.ctrlKey||R.classList.contains('stack')||window._mo)return;const r=work.getBoundingClientRect();if(r.top>1||r.bottom<innerHeight-1)return;
 e.preventDefault();const u=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*u;offT+=d/(innerHeight*.7);ringKick();
-clearTimeout(wt);wt=setTimeout(()=>{const b=ringT*(infoEls.length-1);offT=Math.round(b+offT)-b;ringKick()},160)},{passive:false});
-ringEl.addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;clearTimeout(wt);const n=infoEls.length,k=Math.round(offQ/n)*n;offQ-=k;offT=0;ringKick()})})();
+clearTimeout(wt);wt=setTimeout(ringCommit,160)},{passive:false});
+ringEl.addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;clearTimeout(wt);if(offT!==0||offQ!==0)ringCommit()})})();
 /* liquid-glass highlight follows the pointer */
 const gls=$$('.gl');
 /* reveals */
@@ -446,8 +498,10 @@ R.animate(fr,{duration:1500,easing:'linear',pseudoElement:'::view-transition-new
 thb.onclick=()=>{const n=eff()==='light'?'dark':'light',r=thb.getBoundingClientRect();SND.play('ink');SND.play(n==='light'?'day':'night');ink(r.left+r.width/2,r.top+r.height/2,()=>{R.dataset.theme=n;try{localStorage.setItem('th',n)}catch(e){}syncTh()})};
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>{if(!R.dataset.theme)syncTh()});syncTh();
 /* sound toggle + interaction sounds */
-const sdb=$('#sd'),syncSd=()=>{sdb.classList.toggle('off',!SND.on);sdb.setAttribute('aria-pressed',SND.on);sdb.setAttribute('aria-label',SND.on?'Sound on, click to mute':'Sound off, click to turn on')};
+const sdb=$('#sd'),syncSd=()=>{sdb.classList.toggle('off',!SND.on);sdb.setAttribute('aria-pressed',SND.on);sdb.setAttribute('aria-label',SND.on?'Sound effects on, click to mute':'Sound effects off, click to turn on')};
 sdb.onclick=()=>{SND.set(!SND.on);syncSd()};syncSd();
+const msb=$('#ms'),syncMs=()=>{msb.classList.toggle('on',SND.mon);msb.classList.toggle('off',!SND.mon);msb.setAttribute('aria-pressed',SND.mon);msb.setAttribute('aria-label',SND.mon?'Music on, click to stop':'Music off, click to play')};
+msb.onclick=()=>{SND.setMusic(!SND.mon);syncMs()};syncMs();
 let lastH=null;document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest&&e.target.closest('a,button,.card,.cat li');if(t&&t!==lastH){lastH=t;SND.play('hover')}else if(!t)lastH=null});
 addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('a,button,.card'))SND.play('click')},{passive:true});
 /* easter egg: Konami code, typing "goal", or tapping the copyright line 5 times */
