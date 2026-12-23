@@ -515,6 +515,10 @@ const T0=document.title;document.addEventListener('visibilitychange',()=>{docume
 const done=()=>{const el=$('#intro');R.classList.add('ready');el.classList.add('go');R.style.overflow='';setTimeout(()=>el.remove(),1200)};
 if(rm.matches){$('#intro')?.remove();R.classList.add('ready')}else{R.style.overflow='hidden';$$('#intro .iname span').forEach((s,li)=>{const t=[...s.textContent];s.textContent='';t.forEach((c,i)=>{const e=document.createElement('i');e.className='il';e.textContent=c;e.style.setProperty('--i',i+li*5);s.append(e)})});const n=$('#icn'),bar=$('#ib'),T=2300,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/T),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;n.textContent=String(Math.round(e*100)).padStart(3,'0');bar.style.transform=`scaleX(${e})`;if(k<1)requestAnimationFrame(f);else setTimeout(done,350)})(t0)}
 </script>
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>
 
