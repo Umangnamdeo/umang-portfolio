@@ -70,34 +70,7 @@ umang-portfolio/
 
 *Adjust the folder structure to match the actual repository.*
 
-## 💻 Run Locally
 
-Want to explore the project locally?
-
-**1. Clone the repository**
-
-```bash
-git clone YOUR_REPOSITORY_URL
-```
-
-**2. Navigate into the project**
-
-```bash
-cd umang-portfolio
-```
-
-**3. Run the website**
-
-Open `index.html` in your browser or use the Live Server extension in VS Code.
-
-## 🌐 Deployment
-
-The portfolio can be deployed using Vercel.
-
-1. Import the GitHub repository into Vercel.
-2. Select the static website framework preset.
-3. Set the output directory to the folder containing `index.html`.
-4. Deploy.
 
 ## 🎯 Project Goals
 
